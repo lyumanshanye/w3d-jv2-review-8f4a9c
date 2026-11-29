@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Render Layer Light Overrides</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-Cpn_YkSx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CaEvb7XB.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Render Layers</h1>
+            <p>Light overrides &amp; layer resolution</p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span>
+          <span>LIVE VIEWPORT</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="viewport-panel">
+          <div id="viewport" aria-label="3D viewport"></div>
+          <div class="viewport-label">PERSPECTIVE</div>
+          <div class="axis-hint"><span class="x">X</span><span class="y">Y</span><span class="z">Z</span></div>
+          <div id="layer-badge" class="layer-badge"></div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel layer-panel">
+            <div class="panel-heading">
+              <span class="eyebrow">Render setup</span>
+              <h2>Active layer</h2>
+            </div>
+            <div class="layer-tabs" role="tablist" aria-label="Render layers">
+              <button class="layer-tab" data-layer="scene" role="tab">scene<span>base</span></button>
+              <button class="layer-tab" data-layer="beauty" role="tab">beauty<span id="beauty-count">0 overrides</span></button>
+              <button class="layer-tab" data-layer="fx" role="tab">fx<span id="fx-count">0 overrides</span></button>
+            </div>
+            <p id="layer-note" class="layer-note"></p>
+          </section>
+
+          <section class="panel lights-panel">
+            <div class="panel-heading lights-heading">
+              <div>
+                <span class="eyebrow">Resolved values</span>
+                <h2>Lights</h2>
+              </div>
+              <span class="override-key"><i></i>override</span>
+            </div>
+            <div id="light-list" class="light-list"></div>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>Absolute overrides · scene values remain unchanged</span>
+        <span class="footer-actions"><button id="reset-layer">Reset active layer</button></span>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

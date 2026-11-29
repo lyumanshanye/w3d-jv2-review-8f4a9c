@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modular Street Seating</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-mglACMDM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CLOnJLXi.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Three-dimensional modular street seating layout"></canvas>
+
+      <header class="title-block">
+        <p class="eyebrow">Public furniture study</p>
+        <h1>Modular Street Seating</h1>
+        <p class="subtitle">Measured geometry, assembled in a continuous row.</p>
+      </header>
+
+      <aside class="controls" aria-label="Layout controls">
+        <div class="control-heading">
+          <label for="module-count">Modules</label>
+          <output id="module-output" for="module-count">04</output>
+        </div>
+        <input id="module-count" type="range" min="1" max="8" step="1" value="4" />
+        <div class="range-labels" aria-hidden="true"><span>01</span><span>08</span></div>
+
+        <dl class="readout">
+          <div><dt>Connectors</dt><dd id="connector-count">3</dd></div>
+          <div><dt>Row length</dt><dd id="row-length">—</dd></div>
+          <div><dt>Bench size</dt><dd id="bench-size">—</dd></div>
+        </dl>
+
+        <div class="actions">
+          <button id="tour-button" type="button">
+            <span class="button-icon" aria-hidden="true">→</span>
+            <span id="tour-label">Play tour</span>
+          </button>
+          <button id="frame-button" type="button" class="secondary">Frame all</button>
+        </div>
+        <p class="hint">Adjacent benches have a 0.15 unit gap.</p>
+      </aside>
+
+      <div class="legend" aria-hidden="true">
+        <span class="legend-mark"></span>
+        <span>Each marker locates a connector</span>
+      </div>
+
+      <div id="loading" class="loading" role="status">
+        <span class="loading-line"></span>
+        <span>Measuring bench geometry</span>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </div>
+  </body>
+</html>

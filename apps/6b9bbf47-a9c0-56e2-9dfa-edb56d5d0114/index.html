@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03070c" />
+    <meta
+      name="description"
+      content="Pulse Bell Studio — a live, procedural Three.js jellyfish bell."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2303070c'/%3E%3Cpath d='M11 35c0-13 9-23 21-23s21 10 21 23c-5 3-10-2-14 1-4 2-9 2-13 0-5-2-9 2-15-1Z' fill='none' stroke='%238df5ff' stroke-width='3'/%3E%3Cpath d='M20 37c0 8 1 13 3 18m8-18c0 9-1 14-2 19m8-19c0 9 1 14 2 19m8-18c0 8-1 13-3 18' fill='none' stroke='%238df5ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Pulse Bell Studio</title>
+    <script type="module" crossorigin src="./assets/index-D69ZMDg3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BoILaV5u.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Interactive three-dimensional jellyfish bell"></div>
+
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-orbit orbit-one"></span>
+          <span class="brand-orbit orbit-two"></span>
+          <span class="brand-core"></span>
+        </div>
+        <div>
+          <p class="eyebrow">Procedural bioform / 01</p>
+          <h1>Pulse Bell <span>Studio</span></h1>
+        </div>
+      </header>
+
+      <aside class="telemetry" aria-label="Live mesh telemetry">
+        <div class="telemetry-heading">
+          <span>Live specimen</span>
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <dl>
+          <div><dt>Clock</dt><dd id="time-value">0.00 s</dd></div>
+          <div><dt>Bell mesh</dt><dd>1,225 v / 2,304 Δ</dd></div>
+          <div><dt>Strands</dt><dd>12 × 8 segments</dd></div>
+          <div><dt>Radius</dt><dd>1.20 m</dd></div>
+        </dl>
+      </aside>
+
+      <section class="control-deck" aria-labelledby="controls-title">
+        <div class="deck-heading">
+          <div>
+            <p class="eyebrow">Bell dynamics</p>
+            <h2 id="controls-title">Pulse controls</h2>
+          </div>
+          <span class="live-pill" id="status-pill"><i></i><span id="status-label">Live</span></span>
+        </div>
+
+        <label class="control-row" for="amplitude">
+          <span class="control-label">Contraction amplitude <b>A</b></span>
+          <output id="amplitude-value" for="amplitude">0.18</output>
+        </label>
+        <input
+          id="amplitude"
+          type="range"
+          min="0"
+          max="0.35"
+          step="0.01"
+          value="0.18"
+          aria-describedby="amplitude-scale"
+        />
+        <div class="range-scale" id="amplitude-scale"><span>0.00</span><span>0.35</span></div>
+
+        <label class="control-row" for="frequency">
+          <span class="control-label">Pulse frequency <b>f</b></span>
+          <output id="frequency-value" for="frequency">0.50 Hz</output>
+        </label>
+        <input
+          id="frequency"
+          type="range"
+          min="0.1"
+          max="1.5"
+          step="0.01"
+          value="0.5"
+          aria-describedby="frequency-scale"
+        />
+        <div class="range-scale" id="frequency-scale"><span>0.10</span><span>1.50</span></div>
+
+        <button id="pause-button" class="pause-button" type="button" aria-pressed="false">
+          <span class="pause-icon" aria-hidden="true"><i></i><i></i></span>
+          <span id="pause-label">Pause pulse</span>
+        </button>
+      </section>
+
+      <p class="interaction-hint"><span>Drag</span> to orbit <i></i> <span>Scroll</span> to zoom</p>
+    </main>
+
+  </body>
+</html>

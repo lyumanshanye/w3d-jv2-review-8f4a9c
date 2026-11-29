@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307100d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23bd9559' stroke-width='2'/%3E%3Cpath d='M32 9l4 19 19 4-19 4-4 19-4-19-19-4 19-4z' fill='%23e0bd7b'/%3E%3C/svg%3E" />
+    <meta name="description" content="The Celestial Archive — an interactive observatory library of projected constellations and antique star charts." />
+    <title>The Celestial Archive</title>
+    <script type="module" crossorigin src="./assets/index-DO6JwtUJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DaUd3dhQ.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Interactive 3D observatory library">
+      <div class="scene-root" id="scene-root"></div>
+
+      <div class="veil" id="veil" aria-hidden="true">
+        <div class="veil-mark">✦</div>
+        <p class="veil-kicker">The Celestial Archive</p>
+        <p class="veil-copy">Opening the dome</p>
+      </div>
+
+      <div class="interface">
+        <header class="masthead">
+          <div class="brand-rule"></div>
+          <p class="brand-kicker">Observatory of Comparative Cartography</p>
+          <h1>The Celestial<br /><em>Archive</em></h1>
+          <p class="brand-note">Instrument room · Est. MDCCCXCI</p>
+        </header>
+
+        <aside class="dome-status" aria-label="Dome projection status">
+          <div class="status-orbit"><span></span></div>
+          <div>
+            <p class="status-label">Dome projection</p>
+            <p class="status-value"><span class="live-dot"></span> Slow transit</p>
+          </div>
+        </aside>
+
+        <div class="interaction-hint">
+          <span class="hint-line"></span>
+          <p>Click a constellation<br /><span>to locate its chart</span></p>
+        </div>
+
+        <aside class="chart-card" id="chart-card" aria-live="polite">
+          <div class="card-topline">
+            <span id="card-kicker">Star chart index</span>
+            <span id="drawer-number">—</span>
+          </div>
+          <h2 id="chart-title">Awaiting a plate</h2>
+          <p id="chart-description">Study the slow constellations above. Each one is keyed to a handwritten chart in the cabinet.</p>
+          <div class="card-meta">
+            <span id="chart-folio">No folio selected</span>
+            <span class="card-compass">N <i></i></span>
+          </div>
+        </aside>
+
+        <div class="drawer-label" id="drawer-label" aria-hidden="true">
+          <span class="label-pin"></span>
+          <p>Chart <span id="label-number">—</span></p>
+          <strong id="label-title">—</strong>
+          <small id="label-note">map cabinet</small>
+        </div>
+
+        <div class="pointer-label" id="pointer-label">
+          <span id="pointer-name">Constellation</span>
+          <small>open chart</small>
+        </div>
+
+        <footer class="baseline">
+          <span>51° 28′ 40″ N</span>
+          <span class="baseline-mid">Drag to survey · Scroll to draw near</span>
+          <span>00° 00′ 00″ W</span>
+        </footer>
+      </div>
+    </main>
+
+  </body>
+</html>

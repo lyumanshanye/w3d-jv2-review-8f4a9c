@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b0d" />
+    <meta
+      name="description"
+      content="A procedural Three.js rack for testing horizontal module constraints."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070b0d'/%3E%3Crect x='5' y='6' width='22' height='4' fill='%23ffcc00'/%3E%3Crect x='5' y='14' width='22' height='4' fill='%237bf1cc'/%3E%3Crect x='5' y='22' width='22' height='4' fill='%23e75f4d'/%3E%3C/svg%3E"
+    />
+    <title>Effect Rack Constraint Bench</title>
+    <script type="module" crossorigin src="./assets/index-C9EXAfRY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BsD5Tfef.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene-shell" aria-label="Interactive Three.js effect rack"></div>
+
+      <header class="brand-panel">
+        <div class="eyebrow"><span class="pulse-dot"></span>Constraint bench / 01</div>
+        <h1>Effect Rack <span>Constraint Bench</span></h1>
+        <p>Six procedural modules. Three shelves. One axis of movement.</p>
+      </header>
+
+      <div class="world-badge" aria-label="World settings">
+        <span>Y-up</span>
+        <i></i>
+        <span>meters</span>
+        <i></i>
+        <span>orbit live</span>
+      </div>
+
+      <section class="control-panel" aria-label="Rack controls and state">
+        <div class="readout-heading">
+          <span class="readout-label">Selected module</span>
+          <span class="readout-mode">drag horizontally</span>
+        </div>
+        <output id="status" role="status" aria-live="polite">No module selected</output>
+        <div class="control-actions">
+          <button id="reset" type="button">
+            <span class="button-icon" aria-hidden="true">↺</span>
+            Reset layout
+          </button>
+          <button id="validate" type="button" class="validate-button">
+            <span class="button-icon" aria-hidden="true">{ }</span>
+            Validate state
+          </button>
+        </div>
+        <p class="interaction-hint">
+          <span>01</span> Click to select <span>02</span> Pull left or right <span>03</span> Orbit empty space
+        </p>
+      </section>
+
+      <div class="corner-mark corner-mark-left" aria-hidden="true"></div>
+      <div class="corner-mark corner-mark-right" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

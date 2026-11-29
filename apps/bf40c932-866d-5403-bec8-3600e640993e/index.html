@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%229%22 width=%2214%22 height=%2214%22 rx=%222%22 fill=%22%23f2b84b%22/%3E%3Crect x=%2221%22 y=%2214%22 width=%228%22 height=%228%22 rx=%222%22 fill=%22%238fdfca%22/%3E%3C/svg%3E" />
+    <title>Frame Range Orbit</title>
+    <script type="module" crossorigin src="./assets/index-BRcibWG1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XuXjisRF.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D timeline of selected frames"></canvas>
+      <header class="title-card">
+        <p class="eyebrow">imgcvt frame playground</p>
+        <h1>Frame Range Orbit</h1>
+        <p class="subtitle">Type a range. Spin the timeline.</p>
+      </header>
+
+      <section class="panel" aria-label="Frame range controls">
+        <label for="range-input">Frame range</label>
+        <form id="range-form" novalidate>
+          <div class="input-row">
+            <input id="range-input" type="text" spellcheck="false" autocomplete="off" value="1-5,10-20x2,100-1x20" />
+            <button type="submit">Build row</button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Example ranges">
+          <button type="button" data-example="1-10x2, 20, 30-24x2">stepped + reversed</button>
+          <button type="button" data-example="1-5, 10-20x2, 50">imgcvt style</button>
+          <button type="button" data-example="100-1">reverse</button>
+        </div>
+        <div class="mode-row">
+          <span>Labels</span>
+          <div class="segmented" role="group" aria-label="Label padding">
+            <button type="button" id="mode-hash" data-mode="padded" aria-pressed="true"># padded</button>
+            <button type="button" id="mode-at" data-mode="unpadded" aria-pressed="false">@ plain</button>
+          </div>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="stats" aria-live="polite">
+        <span id="count">0 frames</span>
+        <span id="span">—</span>
+        <span class="hint">drag to orbit · scroll to zoom · right-drag to pan</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assembly Inspector</title>
+    <script type="module" crossorigin src="./assets/index-i6CHOfVt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQZ9fG1Z.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Three.js assembly</p>
+          <h1>Assembly Inspector</h1>
+        </div>
+        <button id="reset-camera" type="button">Reset camera</button>
+      </header>
+
+      <section class="stage" aria-label="3D assembly viewport">
+        <canvas id="viewport"></canvas>
+        <div id="loading" class="loading">Loading model…</div>
+        <aside class="panel" aria-live="polite">
+          <p class="panel-label">Selected part</p>
+          <h2 id="part-name">No selection</h2>
+          <p id="part-size" class="muted">Click a part to inspect it.</p>
+          <div id="measurements" class="measurements" hidden></div>
+          <nav id="part-nav" class="part-nav" aria-label="Select a part"></nav>
+        </aside>
+        <div class="controls">
+          <label for="explode">Explode <output id="explode-value">0%</output></label>
+          <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

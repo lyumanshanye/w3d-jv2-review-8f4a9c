@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131f" />
+    <title>Frostline — Ice Climbing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-DNqCTQob.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRaXulCI.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive ice climbing scene"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Frostline home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>FROSTLINE<small>ICE CLIMBING</small></span>
+        </a>
+        <div class="top-actions">
+          <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">
+            <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-1.5a6 6 0 0 1 0 9M19 4.5a10 10 0 0 1 0 15"/></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 5 5m0-5-5 5"/></svg>
+          </button>
+          <div class="route-tag"><span class="live-dot"></span> ROUTE 04 <b>·</b> NIGHTFALL</div>
+        </div>
+      </header>
+
+      <aside class="hud-left">
+        <div class="eyebrow">THE FROZEN FALL</div>
+        <h1>Nightfall</h1>
+        <p class="subtitle">WI6 · 185 m · 12 pitches</p>
+        <div class="conditions">
+          <span><i class="icon-snow"></i> −18°C</span>
+          <span><i class="icon-wind"></i> 14 km/h</span>
+        </div>
+      </aside>
+
+      <aside class="progress-rail" aria-label="Climbing progress">
+        <div class="altitude"><span id="altValue">1,842</span><small>M</small></div>
+        <div class="rail">
+          <div class="rail-fill" id="railFill"></div>
+          <div class="rail-marker" id="railMarker"><span></span></div>
+          <div class="rail-tick" style="top: 8%"><label>SUMMIT · 2,027</label></div>
+          <div class="rail-tick" style="top: 34%"><label>PITCH 09</label></div>
+          <div class="rail-tick" style="top: 60%"><label>PITCH 06</label></div>
+          <div class="rail-tick" style="top: 86%"><label>BASE · 1,842</label></div>
+        </div>
+        <div class="climbed"><span id="climbValue">0</span> M CLIMBED</div>
+      </aside>
+
+      <div class="prompt" id="prompt">
+        <span class="prompt-mouse"><i></i></span>
+        <div><b>Place an ice screw</b><span>Click anywhere on the frozen fall</span></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="climber-card">
+          <div class="avatar">MJ</div>
+          <div>
+            <span class="label">LEADING</span>
+            <strong>Maya Jensen</strong>
+            <small>Alpine style · Rope 1 of 2</small>
+          </div>
+        </div>
+        <div class="gear">
+          <span class="label">PROTECTION</span>
+          <div class="screw-count" id="screwCount">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14M12 16l-4-4M12 16l4-4M7 19h10M9 22h6"/></svg>
+            <strong>0</strong><span>screws placed</span>
+          </div>
+          <div class="gear-dots" id="gearDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="stats">
+          <div><span class="label">PITCH</span><strong>07<small> / 12</small></strong></div>
+          <div><span class="label">TIME</span><strong id="timer">04:23:16</strong></div>
+        </div>
+        <button class="auto-climb" id="autoClimb" aria-pressed="false">
+          <span class="play-icon"></span><span id="autoLabel">Auto climb</span>
+        </button>
+      </div>
+
+      <div class="toast" id="toast"><span class="toast-ring"></span><b>PROTECTION PLACED</b><small>Screw 01 · solid ✓</small></div>
+    </div>
+  </body>
+</html>

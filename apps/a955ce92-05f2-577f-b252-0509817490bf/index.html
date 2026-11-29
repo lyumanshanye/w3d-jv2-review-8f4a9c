@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Altar Cri-Cri · Tiered Arrangement</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-D1SSTCaQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1iGUaFV.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <header class="title-card">
+        <div class="eyebrow">Ofrenda interactiva</div>
+        <h1>Altar <em>Cri-Cri</em></h1>
+        <p>Select an object, then set its tier.</p>
+      </header>
+      <aside class="panel" aria-label="Altar controls">
+        <section>
+          <h2>Selected object</h2>
+          <p id="selection" class="selection">Nothing selected</p>
+          <div class="tier-buttons" role="group" aria-label="Assign tier">
+            <button type="button" data-tier="1"><b>1</b><span>Base</span></button>
+            <button type="button" data-tier="2"><b>2</b><span>Middle</span></button>
+            <button type="button" data-tier="3"><b>3</b><span>Top</span></button>
+          </div>
+        </section>
+        <section class="assignments">
+          <h2>Tier registry <span id="tier-count">0</span></h2>
+          <ol id="tier-list"><li class="empty">No tiers assigned yet</li></ol>
+        </section>
+        <section class="actions">
+          <button type="button" id="pause">Pause sway</button>
+          <button type="button" id="reset">Reset</button>
+        </section>
+      </aside>
+      <footer class="hint">Drag to orbit · Scroll to zoom · Click empty space to deselect</footer>
+      <div id="loading"><span></span>Preparing the altar…</div>
+      <div id="error" hidden></div>
+    </div>
+  </body>
+</html>

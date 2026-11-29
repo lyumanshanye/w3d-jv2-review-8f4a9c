@@ -1,0 +1,374 @@
+:root {
+  --ink: #e9edf3;
+  --muted: #9aa6b7;
+  --quiet: #6e7a8b;
+  --panel: #121821;
+  --panel-edge: #26313f;
+  --field: #1a222d;
+  --accent: #72e1c0;
+  --accent-deep: #123d35;
+  --warning: #f3b66f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background: #0a0e14;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  height: 100vh;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 44% 42%, #273646 0%, #151d27 47%, #0a0e14 100%);
+}
+
+.stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 76%);
+}
+
+#viewport,
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#viewport canvas:active {
+  cursor: grabbing;
+}
+
+
+.stage-caption,
+.hint {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.stage-caption {
+  top: 24px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stage-caption .eyebrow {
+  color: var(--accent);
+}
+
+.hint {
+  right: 28px;
+  bottom: 22px;
+}
+
+.panel {
+  position: relative;
+  z-index: 3;
+  padding: 30px 26px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--panel-edge);
+  background: var(--panel);
+  box-shadow: -18px 0 60px rgba(0, 0, 0, 0.22);
+}
+
+header h1 {
+  margin: 5px 0 8px;
+  font-family: "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--quiet);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fixture {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 12px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.fixture canvas {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.fixture div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fixture strong {
+  font-size: 12px;
+}
+
+.fixture span {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--panel-edge);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--panel-edge);
+  cursor: pointer;
+}
+
+.toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-name {
+  font-size: 13px;
+}
+
+.toggle-detail {
+  color: var(--quiet);
+  font-size: 10.5px;
+}
+
+.toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 19px;
+  border: 1px solid #465466;
+  border-radius: 20px;
+  background: #202a36;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8a97a8;
+  content: "";
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.toggle input:checked + .switch {
+  border-color: var(--accent);
+  background: var(--accent-deep);
+}
+
+.toggle input:checked + .switch::after {
+  background: var(--accent);
+  transform: translateX(15px);
+}
+
+.toggle input:focus-visible + .switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+button {
+  padding: 8px 13px;
+  border: 1px solid #445264;
+  border-radius: 5px;
+  color: var(--ink);
+  background: #202a36;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#status {
+  color: var(--quiet);
+  font-size: 11px;
+}
+
+.pipeline,
+.probe {
+  margin-top: 20px;
+}
+
+.pipeline h2,
+.probe h2 {
+  margin: 0 0 9px;
+  color: var(--quiet);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#pipeline-steps {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 5px;
+}
+
+#pipeline-steps li {
+  padding: 4px 7px;
+  border: 1px solid #283443;
+  border-radius: 3px;
+  color: var(--quiet);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+#pipeline-steps li.active {
+  border-color: #365e55;
+  color: var(--accent);
+  background: #142e29;
+}
+
+.probe-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+}
+
+.probe-row label {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+.probe-row output {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  text-align: right;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.probe-result {
+  display: block;
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid #283443;
+  border-radius: 4px;
+  color: var(--accent);
+  background: #0d131a;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+
+@media (max-width: 760px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .stage {
+    height: 50vh;
+    min-height: 320px;
+  }
+
+  .panel {
+    overflow: visible;
+    border-top: 1px solid var(--panel-edge);
+    border-left: 0;
+  }
+}

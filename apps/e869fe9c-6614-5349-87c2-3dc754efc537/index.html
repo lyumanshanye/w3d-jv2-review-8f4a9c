@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%23142b3d%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%279%27 fill=%27%23f6b91f%27/%3E%3C/svg%3E" />
+    <meta name="description" content="An interactive Three.js explainer showing how a bee carries pollen from anther to stigma." />
+    <title>Pollen Passage — An Interactive Field Guide</title>
+        <script type="module" crossorigin src="./assets/index-C2onF-RA.js"></script>
+        <link rel="stylesheet" crossorigin href="./assets/index-B5U0oRb_.css">
+      </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Pollen Passage home">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>POLLEN<br />PASSAGE</span>
+        </a>
+        <div class="edition">FIELD NOTE<br />NO. 04 / POLLINATION</div>
+        <div class="header-rule" aria-hidden="true"></div>
+        <div class="museum">NATURAL HISTORY<br />STUDY COLLECTION</div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow"><span>AN INTERACTIVE FIELD GUIDE</span><span>01 — 03</span></div>
+          <h1 id="page-title">The flower's<br /><em>quiet exchange.</em></h1>
+          <p class="lede">A bee lands for nectar. Without intending to, it carries a grain of pollen from the anther of one flower to the stigma of another.</p>
+        </section>
+
+        <section class="stage" aria-label="Interactive 3D flower and bee">
+          <div id="scene" aria-hidden="true"></div>
+          <div class="scene-wash" aria-hidden="true"></div>
+
+          <div class="specimen-tag" aria-hidden="true">
+            <span>SPECIMEN 01</span>
+            <span>ECHEVERIA SP.</span>
+          </div>
+
+          <div class="callout callout--anther" data-callout="anther">
+            <span class="callout__dot"></span>
+            <div><span class="callout__number">01</span><b>Anther</b><small>Pollen is produced here.</small></div>
+          </div>
+          <div class="callout callout--bee" data-callout="bee">
+            <span class="callout__dot"></span>
+            <div><span class="callout__number">02</span><b>Brush-like hairs</b><small>Grains cling to the bee.</small></div>
+          </div>
+          <div class="callout callout--stigma" data-callout="stigma">
+            <span class="callout__dot"></span>
+            <div><span class="callout__number">03</span><b>Stigma</b><small>Pollen is received here.</small></div>
+          </div>
+
+          <div class="status-pill" id="status-pill" aria-live="polite">
+            <span class="status-pill__icon" aria-hidden="true"></span>
+            <span id="status-copy">Ready for a feeding visit</span>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span><i class="legend__pollen"></i>POLLEN</span>
+            <span><i class="legend__flower"></i>FLOWER</span>
+            <span><i class="legend__bee"></i>BEE</span>
+          </div>
+
+          <div class="scene-caption" aria-hidden="true">
+            <span>ANTHER</span><span class="caption-line"></span><span>STIGMA</span>
+          </div>
+
+          <button class="visit-button" id="visit-button" type="button">
+            <span class="visit-button__rings" aria-hidden="true"></span>
+            <span class="visit-button__text"><small>OBSERVE</small><b id="visit-label">Begin a feeding visit</b></span>
+            <span class="visit-button__arrow" aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section class="explanation" aria-labelledby="steps-title">
+          <div class="section-heading">
+            <span class="eyebrow">THE MECHANISM, STEP BY STEP</span>
+            <h2 id="steps-title">A small journey.<br />A new beginning.</h2>
+          </div>
+          <ol class="steps" id="steps">
+            <li data-step="1">
+              <button type="button">
+                <span class="step-number">01</span>
+                <span class="step-content"><b>Pollen waits</b><small>Ripe pollen grains sit on the anther, ready to be transferred.</small></span>
+                <span class="step-mark" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-step="2">
+              <button type="button">
+                <span class="step-number">02</span>
+                <span class="step-content"><b>Nectar draws the bee</b><small>Reaching for nectar, the bee brushes against the pollen-bearing anther.</small></span>
+                <span class="step-mark" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-step="3">
+              <button type="button">
+                <span class="step-number">03</span>
+                <span class="step-content"><b>Pollen is deposited</b><small>Its hairy body picks up grains, then leaves them on the next flower's stigma.</small></span>
+                <span class="step-mark" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <span>POLLINATORS / A LIVING SYSTEM</span>
+        <span class="footer-center">Drag to explore <i></i> Scroll to continue</span>
+        <span>FIELD MUSEUM © 2026</span>
+      </footer>
+
+      <div class="drag-hint" aria-hidden="true"><span>↔</span> DRAG TO EXPLORE</div>
+      <div class="scrub" aria-hidden="true"><div class="scrub__track"><span id="scrub-fill"></span></div><span id="scrub-copy">READY</span></div>
+    </div>
+    </body>
+</html>

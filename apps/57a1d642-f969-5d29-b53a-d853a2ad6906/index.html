@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07020f" />
+    <title>NEON RUSH — Rhythm Runner</title>
+
+    <script type="importmap">
+      { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+    </script>
+    <script type="module" crossorigin src="./assets/index-BIMAo2Rb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnqEVdiQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="vignette"></div>
+      <div class="scanlines"></div>
+      <header class="hud" id="hud" aria-live="polite">
+        <div class="brand"><span class="brand-mark"></span>NEON<em>RUSH</em></div>
+        <div class="hud-stats">
+          <div class="stat"><label>SCORE</label><strong id="score">000000</strong></div>
+          <div class="stat"><label>MULTIPLIER</label><strong id="multiplier" class="pink">x1</strong></div>
+          <div class="stat"><label>SPEED</label><strong id="speed">0<span>KM/H</span></strong></div>
+          <div class="stat hearts"><label>SHIELD</label><strong id="lives">◆ ◆ ◆</strong></div>
+        </div>
+      </header>
+      <div class="combo" id="combo">PERFECT <span>x2</span></div>
+      <div class="toast" id="toast"></div>
+      <section class="screen start" id="startScreen">
+        <div class="start-badge">SYNTHWAVE // SECTOR 09</div>
+        <h1>NEON<br/><span>RUSH</span></h1>
+        <p class="tagline">Outrun the night. <b>Own the beat.</b></p>
+        <div class="controls">
+          <div><kbd>←</kbd><kbd>→</kbd><small>SWITCH LANE</small></div>
+          <div><kbd class="wide">SPACE</kbd><small>JUMP</small></div>
+          <div><kbd>P</kbd><small>PAUSE</small></div>
+        </div>
+        <button id="startBtn" class="cta"><span>START RUN</span><i>▶</i></button>
+        <p class="hint">Hit the glowing pads in time. Chain combos. Don't crash.</p>
+        <div class="start-footer"><span>VOLUME ON</span><span>AUDIO-REACTIVE WORLD</span><span>∞ ENDLESS</span></div>
+      </section>
+      <section class="screen gameover hidden" id="gameoverScreen">
+        <div class="start-badge">RUN TERMINATED</div>
+        <h2>NIGHT<br/><span>OVER</span></h2>
+        <div class="final-stats">
+          <div><label>FINAL SCORE</label><strong id="finalScore">000000</strong></div>
+          <div><label>BEST COMBO</label><strong id="finalCombo" class="pink">x1</strong></div>
+          <div><label>DISTANCE</label><strong id="finalDistance">0<span>M</span></strong></div>
+        </div>
+        <button id="restartBtn" class="cta"><span>RUN IT BACK</span><i>↻</i></button>
+      </section>
+      <section class="screen pause hidden" id="pauseScreen">
+        <div class="start-badge">SIGNAL PAUSED</div>
+        <h2>HOLD<br/><span>THE LINE</span></h2>
+        <button id="resumeBtn" class="cta"><span>RESUME</span><i>▶</i></button>
+      </section>
+      <div class="mobile-controls">
+        <button data-action="left">←</button><button data-action="jump">▲</button><button data-action="right">→</button>
+      </div>
+    </div>
+  </body>
+</html>

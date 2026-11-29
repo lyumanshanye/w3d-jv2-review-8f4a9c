@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1118" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23091118'/%3E%3Cpath d='M8 20V10h16v10H8zm2-8v6h12v-6H10z' fill='%235ce1d2'/%3E%3C/svg%3E" />
+    <title>Escape Room State Keeper</title>
+    <script type="module" crossorigin src="./assets/index-BNvoKgsS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-qMvuhrjy.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive escape room scene"></canvas>
+
+      <header class="masthead">
+        <div class="eyebrow"><span class="signal"></span> Room 04 / State Archive</div>
+        <h1>Escape Room<br /><em>State Keeper</em></h1>
+        <p>Inspect the four fixtures and preserve their exact configuration.</p>
+      </header>
+
+      <aside class="object-ledger" aria-live="polite">
+        <div class="ledger-heading">
+          <span>Object ledger</span>
+          <span id="open-count">0 / 4 open</span>
+        </div>
+        <ul id="object-list"></ul>
+      </aside>
+
+      <section class="console" aria-label="Snapshot controls">
+        <div class="console-copy">
+          <span class="console-kicker">Snapshot terminal</span>
+          <p id="status" role="status">ready</p>
+        </div>
+        <label class="name-field">
+          <span>Snapshot name</span>
+          <input id="snapshot-name" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="e.g. final-run" />
+        </label>
+        <div class="button-row">
+          <button id="save-button" type="button">Save</button>
+          <button id="load-button" type="button">Load</button>
+          <button id="reset-button" class="button-quiet" type="button">Reset</button>
+        </div>
+      </section>
+
+      <div class="controls-hint">Drag to orbit <span></span> Scroll to zoom <span></span> Click an object to inspect</div>
+    </main>
+  </body>
+</html>

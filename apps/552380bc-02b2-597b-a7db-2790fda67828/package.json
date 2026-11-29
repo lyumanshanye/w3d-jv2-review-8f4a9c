@@ -1,0 +1,14 @@
+{
+  "name": "cloud-gardens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A drifting Three.js archipelago of cloud gardens.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}

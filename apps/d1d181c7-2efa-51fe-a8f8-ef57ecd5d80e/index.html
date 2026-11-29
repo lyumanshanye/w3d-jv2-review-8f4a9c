@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Normal Map Lab</title>
+    <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage" aria-label="3D normal map preview">
+        <div id="viewport"></div>
+        <div class="stage-caption">
+          <span class="eyebrow">Procedural normal map</span>
+          <span>64 × 64 tangent surface</span>
+        </div>
+        <div class="hint">Drag to orbit · Scroll to zoom</div>
+      </section>
+
+      <aside class="panel">
+        <header>
+          <span class="eyebrow">Surface module</span>
+          <h1>Normal map lab</h1>
+          <p>Every switch rewrites the sampled normal in the order shown. The shader and probe share the same pipeline.</p>
+        </header>
+
+        <div class="fixture" aria-label="Normal map preview">
+          <canvas id="map-preview" width="128" height="128"></canvas>
+          <div>
+            <strong>Fixture</strong>
+            <span>R = sin(6πu)</span>
+            <span>G = sin(6πv)</span>
+          </div>
+        </div>
+
+        <div class="settings" id="settings"></div>
+
+        <div class="actions">
+          <button id="reset" type="button">Reset settings</button>
+          <span id="status" role="status">Defaults active</span>
+        </div>
+
+        <section class="pipeline" aria-labelledby="pipeline-title">
+          <h2 id="pipeline-title">Pipeline</h2>
+          <ol id="pipeline-steps"></ol>
+        </section>
+
+        <section class="probe" aria-labelledby="probe-title">
+          <h2 id="probe-title">Probe</h2>
+          <div class="probe-row">
+            <label for="probe-u">U</label>
+            <input id="probe-u" type="range" min="0" max="1" step="0.001" value="0.25">
+            <output id="probe-u-value" for="probe-u">0.250</output>
+          </div>
+          <div class="probe-row">
+            <label for="probe-v">V</label>
+            <input id="probe-v" type="range" min="0" max="1" step="0.001" value="0.5">
+            <output id="probe-v-value" for="probe-v">0.500</output>
+          </div>
+          <output class="probe-result" id="probe-result">x 0.0000&nbsp; y 0.0000&nbsp; z 1.0000</output>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

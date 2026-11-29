@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Web3DBench · Judge v2.1 开放创作题与埋点审阅站</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-elev: #111827;
+      --bg-card: #161f33;
+      --bg-card-alt: #1c2740;
+      --bg-hover: #243354;
+      --border: #2a395c;
+      --border-strong: #3e5484;
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --pass: #10b981;
+      --pass-bg: rgba(16, 185, 129, 0.16);
+      --partial: #f59e0b;
+      --partial-bg: rgba(245, 158, 11, 0.16);
+      --fail: #ef4444;
+      --fail-bg: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    }
+    body.light-theme {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-hover: #eff6ff;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 14px/1.55 var(--sans); }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .brand-title { font-weight: 800; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cohort-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cohort-bar::-webkit-scrollbar { display: none; }
+    .cohort-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cohort-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Mobile Quick Switcher Bar */
+    .mobile-switcher {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+    .mobile-select {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .badge.pass { background: var(--pass-bg); color: var(--pass); }
+    .badge.partial { background: var(--partial-bg); color: var(--partial); }
+    .badge.fail { background: var(--fail-bg); color: var(--fail); }
+    .badge.purple { background: var(--purple-bg); color: var(--purple); }
+    .badge.cyan { background: var(--cyan-bg); color: var(--cyan); }
+    .badge.neutral { background: var(--bg-card-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* Desktop Layout (>= 901px) */
+    @media (min-width: 901px) {
+      html, body { height: 100%; overflow: hidden; }
+      .workspace {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        height: calc(100vh - 92px);
+      }
+      .sidebar {
+        background: var(--bg-elev);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .main-area {
+        display: grid;
+        grid-template-columns: minmax(380px, 46%) minmax(0, 54%);
+        min-height: 0;
+      }
+      .main-area.full-inspector { grid-template-columns: 1fr; }
+      .main-area.full-inspector .live-section { display: none; }
+      .live-section {
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: var(--bg-elev);
+      }
+      .iframe-wrap { flex: 1; min-height: 360px; position: relative; background: #050811; }
+      .inspector-section { overflow-y: auto; padding: 14px 16px 40px; min-height: 0; }
+      .touch-guard-overlay { display: none !important; }
+      .mobile-only { display: none !important; }
+    }
+
+    /* Mobile Portrait & Tablet Layout (<= 900px) — Natural Page Scroll! */
+    @media (max-width: 900px) {
+      html, body { height: auto; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .desktop-only { display: none !important; }
+      .mobile-switcher { display: flex; }
+      .workspace { display: block; }
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        background: var(--bg-elev);
+        display: none;
+        flex-direction: column;
+      }
+      .sidebar.drawer-open { display: flex; }
+      .main-area { display: flex; flex-direction: column; }
+      .live-section {
+        background: var(--bg-elev);
+        border-bottom: 1px solid var(--border);
+      }
+      .iframe-wrap {
+        height: 41vh;
+        min-height: 250px;
+        max-height: 410px;
+        position: relative;
+        background: #050811;
+      }
+      .inspector-section { padding: 12px 12px 64px; }
+    }
+
+    /* Sidebar List */
+    .sidebar-head { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .search-box {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .case-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .case-card.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+    /* Live 3D Stage & Anti-Scroll-Trap Shield */
+    .live-bar {
+      padding: 7px 10px;
+      background: var(--bg-card-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; background: #070b14; }
+    .touch-guard-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(6, 10, 20, 0.18);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+      touch-action: pan-y;
+    }
+    .touch-guard-overlay.unlocked { display: none; }
+    .touch-guard-pill {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.55);
+    }
+
+    /* Case Summary & Sub-Tabs */
+    .summary-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .kpi-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .kpi-item .k { font-size: 11px; color: var(--text-muted); }
+    .kpi-item .v { font-family: var(--mono); font-size: 17px; font-weight: 800; margin-top: 2px; }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .subtab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .alert.danger { border-left-color: var(--fail); background: var(--fail-bg); }
+    .alert.pass { border-left-color: var(--pass); background: var(--pass-bg); }
+
+    .dim-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .check-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .check-item.crit-fail { border-left: 4px solid var(--fail); }
+    .spec-list {
+      font-size: 12.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .prompt-pre {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .sheet-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .sheet-box img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #050811;
+      cursor: zoom-in;
+      display: block;
+    }
+    .sheet-cap { padding: 7px 10px; font-size: 12px; font-weight: 650; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(3, 6, 14, 0.94); display: none; flex-direction: column; }
+    .lightbox.open { display: flex; }
+    .lb-bar { padding: 10px 12px; background: #111827; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: #fff; }
+    .lb-body { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .lb-body img { max-width: 98%; max-height: 88vh; transition: transform 0.15s; transform-origin: center center; }
+  </style>
+</head>
+<body>
+  <!-- AES-256-GCM Lock Screen -->
+  <div id="lockScreen" style="position:fixed;inset:0;z-index:20000;background:#0b101b;color:#eef2ff;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="max-width:440px;width:100%;background:#161f33;border:1px solid #2a395c;border-radius:14px;padding:24px;">
+      <div class="brand-badge" style="display:inline-block;margin-bottom:10px;">JUDGE V2.1 · AES-256-GCM</div>
+      <h2 style="margin:0 0 8px;font-size:18px;" id="lockTitle">正在浏览器本地解密审阅站…</h2>
+      <p style="margin:0 0 14px;color:#94a3b8;font-size:13px;" id="lockDesc">采用端到端 AES-256-GCM 加密保护评测埋点，密钥仅保留在 URL <code>#k=...</code> 本地片段中。</p>
+      <div id="lockForm" style="display:none;flex-direction:column;gap:10px;">
+        <input id="manualKeyInput" placeholder="粘贴 64 位访问密钥或完整链接…" style="width:100%;background:#0b101b;border:1px solid #3e5484;border-radius:8px;padding:9px 11px;color:#fff;font-family:monospace;" />
+        <button class="btn primary" id="manualUnlockBtn" style="padding:10px;">🔓 解密进入审阅站</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <span class="brand-badge">JUDGE V2.1</span>
+        <span class="brand-title">开放创作题 T01..T05 埋点与审美门禁审阅站</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn mobile-only" id="openDrawerBtn">☰ 题库列表</button>
+        <button class="btn" id="exportNotesBtn">📋 批注(<span id="noteCount">0</span>)</button>
+        <button class="btn" id="themeBtn">🌗</button>
+      </div>
+    </div>
+    <div class="cohort-bar" id="cohortBar"></div>
+    <div class="mobile-switcher">
+      <button class="btn" id="prevCaseBtn">◀</button>
+      <select class="mobile-select" id="mobileCaseSelect" aria-label="选择题目"></select>
+      <button class="btn" id="nextCaseBtn">▶</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="sidebarTitle">题目列表</strong>
+          <button class="btn mobile-only" id="closeDrawerBtn">✕ 关闭</button>
+        </div>
+        <input class="search-box" id="searchInput" placeholder="搜索标题 / 题材 / 埋点关键词…" />
+      </div>
+      <div class="case-list" id="caseList"></div>
+    </aside>
+
+    <main class="main-area" id="mainArea">
+      <section class="live-section" id="liveSection">
+        <div class="live-bar">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <strong style="font-size:12.5px;">🎮 实时 3D 作品</strong>
+            <button class="btn mobile-only" id="toggleTouchBtn">👆 激活3D操控</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn" id="reload3DBtn">🔄 重载</button>
+            <a class="btn primary" id="fullscreen3DBtn" href="#" target="_blank" rel="noopener">⛶ 全屏打开 ↗</a>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <div class="touch-guard-overlay" id="touchGuard">
+            <span class="touch-guard-pill">👆 点击此处激活 3D 拖拽/点击（当前上下滑屏防卡手）</span>
+          </div>
+          <iframe id="appIframe" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="fullscreen"></iframe>
+        </div>
+      </section>
+
+      <section class="inspector-section" id="inspectorSection"></section>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-bar">
+      <span id="lbCaption" style="font-size:12.5px;font-weight:700;">证据图预览</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" id="lbPrev">◀</button>
+        <button class="btn" id="lbNext">▶</button>
+        <button class="btn" id="lbZoomIn">＋放大</button>
+        <button class="btn" id="lbZoomReset">100%</button>
+        <button class="btn primary" id="lbClose">✕ 关闭</button>
+      </div>
+    </div>
+    <div class="lb-body" id="lbBody">
+      <img id="lbImg" src="" alt="preview" />
+    </div>
+  </div>
+
+  <script>
+    (async function boot() {
+      function extractKey(raw) {
+        if (!raw) return '';
+        const m = String(raw).match(/(?:[#?&](?:k|key)=|^)([0-9a-fA-F]{64})/);
+        return m ? m[1].toLowerCase() : '';
+      }
+      function hexToBytes(hex) {
+        const arr = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < arr.length; i++) arr[i] = parseInt(hex.substr(i * 2, 2), 16);
+        return arr;
+      }
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+      async function unlock(keyHex) {
+        const t = document.getElementById('lockTitle');
+        const d = document.getElementById('lockDesc');
+        const f = document.getElementById('lockForm');
+        if (!keyHex || keyHex.length !== 64) {
+          t.textContent = '🔒 私密审阅站 · 请输入授权密钥';
+          f.style.display = 'flex';
+          return;
+        }
+        try {
+          t.textContent = '🔐 正在解密 20 道开放创作题与 Judge v2.1 数据…';
+          f.style.display = 'none';
+          const resp = await fetch('./data/payload.enc.json?t=' + Date.now().toString().slice(0, 8));
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const enc = await resp.json();
+          const ck = await crypto.subtle.importKey('raw', hexToBytes(keyHex), { name: 'AES-GCM' }, false, ['decrypt']);
+          const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(enc.iv) }, ck, b64ToBytes(enc.ct));
+          window.REVIEW_DATA = JSON.parse(new TextDecoder().decode(pt));
+          try { sessionStorage.setItem('w3d_v21_k', keyHex); } catch (_) {}
+          if (!location.hash.includes(keyHex)) history.replaceState(null, '', '#k=' + keyHex);
+          document.getElementById('lockScreen').style.display = 'none';
+          initApp(window.REVIEW_DATA);
+        } catch (e) {
+          t.textContent = '❌ 密钥不匹配或解密失败';
+          d.textContent = String(e.message || e);
+          f.style.display = 'flex';
+        }
+      }
+      document.getElementById('manualUnlockBtn').onclick = () => unlock(extractKey(document.getElementById('manualKeyInput').value.trim()));
+      let k = extractKey(location.hash) || extractKey(location.search);
+      if (!k) { try { k = extractKey(sessionStorage.getItem('w3d_v21_k')); } catch (_) {} }
+      await unlock(k);
+    })();
+
+    function initApp(DATA) {
+      const STORAGE_KEY = 'w3d_v21_notes';
+      let notes = {};
+      try { notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+
+      const COHORTS = [
+        { id: 'open_creative', label: '🎨 开放创作题 Open-Creative' },
+        { id: 'fix_verify', label: '🔧 家具题修复复核' },
+        { id: 'reverse_archive', label: '📦 逆向题归档' },
+        { id: 'leaderboard', label: '📊 全部分数总榜' },
+      ];
+
+      let state = {
+        cohort: 'open_creative',
+        selectedId: (DATA.cases.find(c => c.cohort_group === 'open_creative') || DATA.cases[0]).id,
+        subtab: 'verdict',
+        search: '',
+        touchUnlocked: false,
+        lbImgs: [],
+        lbIdx: 0,
+        lbScale: 1,
+      };
+
+      const DIM_NAMES = {
+        instruction: '指令完成度 (30%)',
+        spatial: '三维空间几何 (25%)',
+        interaction: '交互控制响应 (20%)',
+        visual: '视觉材质审美 (15%)',
+        stability: '双视口与稳定性 (10%)',
+      };
+
+      function esc(s) {
+        return s == null ? '' : String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      }
+      function fmt(v, suf = '') {
+        return typeof v === 'number' && !Number.isNaN(v) ? v.toFixed(1) + suf : '—';
+      }
+      function stBadge(st) {
+        if (!st) return '<span class="badge neutral">未评</span>';
+        const cls = st === 'PASS' ? 'pass' : st === 'PARTIAL' ? 'partial' : st === 'FAIL' ? 'fail' : 'neutral';
+        return `<span class="badge ${cls}">${esc(st)}</span>`;
+      }
+      function scoreColor(q) {
+        if (typeof q !== 'number') return 'var(--text-muted)';
+        if (q >= 75) return 'var(--pass)';
+        if (q >= 45) return 'var(--partial)';
+        return 'var(--fail)';
+      }
+
+      function cohortCases(group = state.cohort) {
+        const g = group === 'leaderboard' ? 'open_creative' : group;
+        const q = state.search.trim().toLowerCase();
+        return DATA.cases.filter(c => {
+          if (c.cohort_group !== g) return false;
+          if (q && !`${c.id} ${c.title} ${c.style} ${c.instruction}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function currentCase() {
+        return DATA.cases.find(c => c.id === state.selectedId) || DATA.cases[0];
+      }
+
+      function syncNoteCount() {
+        const n = Object.values(notes).filter(v => v && (v.tag || (v.text && v.text.trim()))).length;
+        document.getElementById('noteCount').textContent = String(n);
+      }
+
+      function saveNote(key, patch) {
+        notes[key] = { ...(notes[key] || {}), ...patch };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch (_) {}
+        syncNoteCount();
+      }
+
+      function renderCohortBar() {
+        const counts = {
+          open_creative: DATA.cases.filter(c => c.cohort_group === 'open_creative').length,
+          fix_verify: DATA.cases.filter(c => c.cohort_group === 'fix_verify').length,
+          reverse_archive: DATA.cases.filter(c => c.cohort_group === 'reverse_archive').length,
+        };
+        document.getElementById('cohortBar').innerHTML = COHORTS.map(ch => {
+          const cnt = counts[ch.id] !== undefined ? ` (${counts[ch.id]})` : '';
+          return `<button class="cohort-btn ${state.cohort === ch.id ? 'active' : ''}" data-cohort="${ch.id}">${ch.label}${cnt}</button>`;
+        }).join('');
+        document.querySelectorAll('#cohortBar .cohort-btn').forEach(btn => {
+          btn.onclick = () => {
+            state.cohort = btn.dataset.cohort;
+            if (state.cohort !== 'leaderboard') {
+              const list = cohortCases(state.cohort);
+              if (list.length && !list.some(x => x.id === state.selectedId)) {
+                state.selectedId = list[0].id;
+              }
+            }
+            renderAll(true);
+          };
+        });
+      }
+
+      function renderNavLists() {
+        const list = cohortCases();
+        document.getElementById('sidebarTitle').textContent = `当前分组 (${list.length} 题)`;
+
+        // Mobile <select>
+        const sel = document.getElementById('mobileCaseSelect');
+        sel.innerHTML = list.map((c, idx) => {
+          const sc = fmt(c.scores.primary_Q);
+          const cap = c.scores.aesthetic_gate_cap ? ' 🚨审美封顶' : '';
+          return `<option value="${esc(c.id)}" ${c.id === state.selectedId ? 'selected' : ''}>#${String(idx + 1).padStart(2, '0')} [${sc}分] ${esc(c.style)} · ${esc(c.title)}${cap}</option>`;
+        }).join('');
+        sel.onchange = () => {
+          state.selectedId = sel.value;
+          if (state.cohort === 'leaderboard') state.cohort = 'open_creative';
+          renderAll(true);
+        };
+
+        // Sidebar cards
+        const listEl = document.getElementById('caseList');
+        listEl.innerHTML = list.map((c, idx) => {
+          const s = c.scores;
+          return `
+            <div class="case-card ${c.id === state.selectedId ? 'active' : ''}" data-cid="${esc(c.id)}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">#${String(idx + 1).padStart(2, '0')} · ${esc(c.short_id)}</span>
+                <span class="badge purple">${esc(c.style)}</span>
+              </div>
+              <div style="font-weight:750;font-size:13px;line-height:1.35;">${esc(c.title)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                <span style="font-family:var(--mono);font-weight:800;font-size:14px;color:${scoreColor(s.primary_Q)};">Q=${fmt(s.primary_Q)}</span>
+                <span style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">VLM:${fmt(s.Q_vlm)} · T:${fmt(s.T_score)}%</span>
+                ${s.aesthetic_gate_cap ? `<span class="badge fail">🚨封顶≤${s.aesthetic_gate_cap}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.case-card').forEach(el => {
+          el.onclick = () => {
+            state.selectedId = el.dataset.cid;
+            if (state.cohort === 'leaderboard') state.cohort = 'open_creative';
+            document.getElementById('sidebar').classList.remove('drawer-open');
+            renderAll(true);
+          };
+        });
+      }
+
+      function setTouchLock(unlocked) {
+        state.touchUnlocked = unlocked;
+        document.getElementById('touchGuard').classList.toggle('unlocked', unlocked);
+        const btn = document.getElementById('toggleTouchBtn');
+        btn.textContent = unlocked ? '🔒 锁定防滑屏卡手' : '👆 激活3D操控';
+        btn.classList.toggle('active', unlocked);
+      }
+
+      function renderLive3D(c, reload) {
+        const mainArea = document.getElementById('mainArea');
+        if (state.cohort === 'leaderboard') {
+          mainArea.classList.add('full-inspector');
+          return;
+        }
+        mainArea.classList.remove('full-inspector');
+        document.getElementById('fullscreen3DBtn').href = c.local_app_url;
+        if (reload) {
+          setTouchLock(false);
+          document.getElementById('appIframe').src = c.local_app_url;
+        }
+      }
+
+      function renderLeaderboard() {
+        const openList = DATA.cases.filter(c => c.cohort_group === 'open_creative').slice().sort((a, b) => (b.scores.primary_Q ?? -1) - (a.scores.primary_Q ?? -1));
+        const fixCase = DATA.cases.find(c => c.cohort_group === 'fix_verify');
+        return `
+          <div class="card">
+            <h2 style="margin:0 0 8px;font-size:16px;">📊 Judge v2.1 全新评测总榜（20 道纯开放创作题 + 正交房间修复复核）</h2>
+            <div class="alert pass">
+              <strong>✅ 本轮 Judge v2.1 升级验证结论：</strong><br/>
+              1. <strong>严格审美与反恐怖谷门禁生效</strong>：任何用粗糙球块/诡异肉团糊弄的作品触发 <code>visual/spatial ≤ 1 → Q_composite ≤ 38.0</code> 硬封顶（已按要求从前端彻底移除恐怖蜡像头样本）；<br/>
+              2. <strong>全链路 JPEG 探针提速 3 倍</strong>：此前 180s 超时的正交房间家具题（<code>232aa400</code>）现仅耗时 <code>${fixCase ? fixCase.scores.probe_wall_s + 's' : '—'}</code> 即完成全部多视角与点击闭环取证，真实得分 <strong><code>${fixCase ? fmt(fixCase.scores.primary_Q) : '—'}</code></strong>（旧版误判仅 18.8 分）；<br/>
+              3. <strong>rAF 锁死相机自动转根节点</strong>：当代码在每帧覆写相机时，探针自动旋转 <code>scene</code> 根节点拍出真实侧视/俯视图（<code>Distinct Views Verified</code>）。
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${openList.map((c, idx) => {
+                const s = c.scores;
+                return `
+                  <div class="dim-card" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;" data-jump="${esc(c.id)}">
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-size:11.5px;color:var(--text-muted);">#${String(idx + 1).padStart(2, '0')} · <code>${esc(c.short_id)}</code> · <span class="badge purple">${esc(c.style)}</span></div>
+                      <div style="font-weight:750;font-size:14px;margin-top:2px;">${esc(c.title)}</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;font-family:var(--mono);">
+                      ${s.aesthetic_gate_cap ? `<span class="badge fail">审美封顶≤${s.aesthetic_gate_cap}</span>` : ''}
+                      <span class="badge neutral">VLM ${fmt(s.Q_vlm)}</span>
+                      <span class="badge cyan">T ${fmt(s.T_score)}%</span>
+                      <span style="font-size:16px;font-weight:800;color:${scoreColor(s.primary_Q)};min-width:52px;text-align:right;">${fmt(s.primary_Q)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInspector(c) {
+        const el = document.getElementById('inspectorSection');
+        if (state.cohort === 'leaderboard') {
+          el.innerHTML = renderLeaderboard();
+          el.querySelectorAll('[data-jump]').forEach(node => {
+            node.onclick = () => {
+              state.cohort = 'open_creative';
+              state.selectedId = node.dataset.jump;
+              renderAll(true);
+            };
+          });
+          return;
+        }
+
+        const s = c.scores;
+        const buried = c.checks.filter(x => x.kind === 'buried_point');
+        const general = c.checks.filter(x => x.kind === 'general');
+        const sheets = (c.evidence && c.evidence.precheck_sheets) || [];
+        const caseNoteKey = `${c.id}::CASE`;
+        const caseNote = notes[caseNoteKey] || {};
+
+        let tabBody = '';
+        if (state.subtab === 'verdict') {
+          tabBody = `
+            <div class="card">
+              <div style="font-weight:800;font-size:14px;margin-bottom:8px;">📝 叶绿快速打标（自动保存本地）</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                ${['👍 埋点与给分准', '⚠️ 埋点需微调', '❌ 给分偏高/偏低'].map(lbl => `
+                  <button class="btn ${caseNote.tag === lbl ? 'active' : ''}" data-nk="${esc(caseNoteKey)}" data-nt="${esc(lbl)}">${esc(lbl)}</button>
+                `).join('')}
+              </div>
+              <input class="search-box" placeholder="输入本题审阅备注…" data-ni="${esc(caseNoteKey)}" value="${esc(caseNote.text || '')}" />
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px;font-size:14.5px;">🏆 Judge v2.1 综合评语与五维拆解</h3>
+              <p style="margin:0 0 12px;font-size:13px;color:var(--text);background:var(--bg-card-alt);padding:10px;border-radius:8px;border:1px solid var(--border);">
+                ${esc(c.summaries.primary || '—')}
+              </p>
+              ${['instruction', 'spatial', 'interaction', 'visual', 'stability'].map(dim => {
+                const d = c.quality_dimensions[dim];
+                const jv = d && d.jv21;
+                const ov = d && d.old_v1;
+                return `
+                  <div class="dim-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                      <strong>${esc(DIM_NAMES[dim])}</strong>
+                      <div style="display:flex;gap:6px;">
+                        <span class="badge cyan">v2.1: ${jv && jv.score !== null ? jv.score + ' / 4' : '—'}</span>
+                        ${ov && ov.score !== null && ov.score !== undefined ? `<span class="badge neutral">旧v1: ${ov.score}/4</span>` : ''}
+                      </div>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">${esc((jv && jv.reason) || '—')}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:14.5px;">🎯 逐条埋点 (${buried.map(b => b.id).join('..')}) 与通用门禁 (G01..G05) 判分</h3>
+              ${[...buried, ...general].map(ch => {
+                const jv = ch.jv21 || {};
+                const isCritFail = ch.critical && jv.status && jv.status !== 'PASS';
+                const nk = `${c.id}::${ch.id}`;
+                const cn = notes[nk] || {};
+                return `
+                  <div class="check-item ${isCritFail ? 'crit-fail' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                        <span class="badge ${ch.kind === 'buried_point' ? 'cyan' : 'neutral'}">${esc(ch.id)}</span>
+                        ${ch.critical ? '<span class="badge fail">CRITICAL必过</span>' : '<span class="badge neutral">普通项</span>'}
+                        <span class="badge purple">${esc(ch.dimension)}</span>
+                      </div>
+                      <div style="display:flex;gap:5px;align-items:center;">
+                        ${stBadge(jv.status)}
+                        ${ch.old_v1 ? `<span style="font-size:11px;color:var(--text-dim);">旧:${esc(ch.old_v1.status)}</span>` : ''}
+                      </div>
+                    </div>
+                    <div class="spec-list">
+                      <div><strong>要求：</strong>${esc(ch.requirement)}</div>
+                      <div><strong>动作：</strong>${esc(ch.action)}</div>
+                      <div><strong>标准：</strong>${esc(ch.expected)}</div>
+                    </div>
+                    <div style="font-size:12.5px;"><strong>Judge 理由：</strong>${esc(jv.reason || '—')}</div>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);">
+                      ${['👍合理', '⚠️过严', '❌有误'].map(lbl => `
+                        <button class="btn ${cn.tag === lbl ? 'active' : ''}" style="padding:3px 8px;font-size:11.5px;" data-nk="${esc(nk)}" data-nt="${esc(lbl)}">${esc(lbl)}</button>
+                      `).join('')}
+                      <input class="search-box" style="flex:1;min-width:140px;padding:4px 8px;font-size:12px;" placeholder="批注 ${esc(ch.id)}…" data-ni="${esc(nk)}" value="${esc(cn.text || '')}" />
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (state.subtab === 'rubric') {
+          tabBody = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+                <h3 style="margin:0;font-size:14.5px;">📄 原始题目 Prompt (instruct.md)</h3>
+                ${c.rubric_auto_generated ? '<span class="badge pass">✨ T01..T05 由 VLM 自动结构化生成</span>' : '<span class="badge neutral">原始随题 Rubric</span>'}
+              </div>
+              <div class="prompt-pre">${esc(c.instruction)}</div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:14.5px;">🎯 结构化埋点契约定义 (Must门控: ${esc(c.task_metadata.must_assertions.join(', '))})</h3>
+              ${buried.map(b => `
+                <div class="check-item">
+                  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+                    <span class="badge cyan">${esc(b.id)}</span>
+                    ${b.critical ? '<span class="badge fail">CRITICAL · MUST</span>' : '<span class="badge neutral">Secondary</span>'}
+                    <span class="badge purple">考察维度: ${esc(b.dimension)}</span>
+                  </div>
+                  <div class="spec-list" style="margin:0;">
+                    <div><strong>核心要求 (Requirement)：</strong>${esc(b.requirement)}</div>
+                    <div><strong>验证动作 (Action)：</strong>${esc(b.action)}</div>
+                    <div><strong>预期表现 (Expected)：</strong>${esc(b.expected)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          const tel = c.telemetry || {};
+          const drag = tel.drag_test || {};
+          tabBody = `
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:14.5px;">📸 Judge v2.1 预检多视角与交互前后对比图卡（点击图片放大）</h3>
+              <div class="kpi-grid" style="margin-bottom:12px;">
+                <div class="kpi-item"><div class="k">多视角真实区分</div><div class="v" style="font-size:14px;">${tel.multiview_distinct === true ? '✅ 真多视角' : (tel.multiview_distinct === false ? '⚠️ 单一视角' : '—')}</div></div>
+                <div class="kpi-item"><div class="k">多视角最大帧差</div><div class="v" style="font-size:14px;">${tel.multiview_max_mad ?? '—'}</div></div>
+                <div class="kpi-item"><div class="k">2.5s 被动帧差</div><div class="v" style="font-size:14px;">${tel.passive_canvas_mad_25s ?? '—'}</div></div>
+                <div class="kpi-item"><div class="k">拖拽响应 MAD</div><div class="v" style="font-size:14px;">${drag.canvas_mad ?? '—'}</div></div>
+              </div>
+              <div class="sheet-grid">
+                ${sheets.map(sh => `
+                  <div class="sheet-box">
+                    <img src="${esc(sh.file)}" data-zoom="${esc(sh.file)}" data-cap="${esc(c.title + ' · ' + sh.label)}" loading="lazy" />
+                    <div class="sheet-cap"><span>${esc(sh.label)}</span><span style="color:var(--accent);">🔍 放大</span></div>
+                  </div>
+                `).join('')}
+              </div>
+              <details style="margin-top:12px;">
+                <summary style="cursor:pointer;font-size:12.5px;color:var(--text-muted);font-weight:700;">展开完整确定性遥测 precheck_telemetry JSON</summary>
+                <div class="prompt-pre" style="margin-top:8px;max-height:240px;">${esc(JSON.stringify(tel, null, 2))}</div>
+              </details>
+            </div>
+          `;
+        }
+
+        el.innerHTML = `
+          <div class="summary-banner">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="badge purple">${esc(c.style)}</span>
+              <code style="font-size:11.5px;color:var(--text-muted);">${esc(c.short_id)}</code>
+              ${s.aesthetic_gate_cap ? `<span class="badge fail">🚨 触发严格审美封顶 ≤ ${s.aesthetic_gate_cap}</span>` : ''}
+              ${c.authenticity.multiview_distinct === true ? '<span class="badge pass">📐 4视角验证通过</span>' : ''}
+            </div>
+            <div style="font-size:16.5px;font-weight:800;line-height:1.35;">${esc(c.title)}</div>
+            ${c.summaries.note ? `<div class="alert pass" style="margin-top:8px;margin-bottom:0;">${esc(c.summaries.note)}</div>` : ''}
+            <div class="kpi-grid">
+              <div class="kpi-item" style="border-color:var(--accent);">
+                <div class="k">Judge v2.1 总分</div>
+                <div class="v" style="color:${scoreColor(s.primary_Q)};">${fmt(s.primary_Q)}</div>
+              </div>
+              <div class="kpi-item">
+                <div class="k">五维视觉分 Q_vlm</div>
+                <div class="v">${fmt(s.Q_vlm)}</div>
+              </div>
+              <div class="kpi-item">
+                <div class="k">埋点分 T_score</div>
+                <div class="v">${fmt(s.T_score, '%')}</div>
+              </div>
+              <div class="kpi-item">
+                <div class="k">Critical 必过率</div>
+                <div class="v">${fmt(s.T_critical_pass_rate, '%')}</div>
+              </div>
+              ${s.old_Q_vlm !== null && s.old_Q_vlm !== undefined ? `
+                <div class="kpi-item">
+                  <div class="k">旧版 v1 对照</div>
+                  <div class="v" style="color:var(--text-muted);">${fmt(s.old_Q_vlm)}</div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab ${state.subtab === 'verdict' ? 'active' : ''}" data-st="verdict">📊 Judge v2.1 评分 & 逐项理由</button>
+            <button class="subtab ${state.subtab === 'rubric' ? 'active' : ''}" data-st="rubric">🎯 题面 & 埋点契约 (${c.task_metadata.total_buried_points})</button>
+            <button class="subtab ${state.subtab === 'sheets' ? 'active' : ''}" data-st="sheets">📸 多视角 & 交互图卡 (${sheets.length})</button>
+          </div>
+
+          ${tabBody}
+        `;
+
+        el.querySelectorAll('.subtab').forEach(b => {
+          b.onclick = () => {
+            state.subtab = b.dataset.st;
+            renderInspector(c);
+          };
+        });
+
+        el.querySelectorAll('[data-nk]').forEach(b => {
+          b.onclick = () => {
+            const k = b.dataset.nk;
+            const t = b.dataset.nt;
+            saveNote(k, { tag: (notes[k] || {}).tag === t ? '' : t });
+            renderInspector(c);
+          };
+        });
+
+        el.querySelectorAll('[data-ni]').forEach(inp => {
+          inp.onchange = () => saveNote(inp.dataset.ni, { text: inp.value });
+        });
+
+        const zoomEls = Array.from(el.querySelectorAll('img[data-zoom]'));
+        zoomEls.forEach((im, i) => {
+          im.onclick = () => {
+            state.lbImgs = zoomEls.map(z => ({ src: z.dataset.zoom, cap: z.dataset.cap || '' }));
+            state.lbIdx = i;
+            state.lbScale = 1;
+            openLb();
+          };
+        });
+      }
+
+      function renderAll(reload3D) {
+        renderCohortBar();
+        renderNavLists();
+        const c = currentCase();
+        renderLive3D(c, reload3D);
+        renderInspector(c);
+      }
+
+      // Lightbox
+      function openLb() {
+        const it = state.lbImgs[state.lbIdx];
+        if (!it) return;
+        const img = document.getElementById('lbImg');
+        img.src = it.src;
+        img.style.transform = `scale(${state.lbScale})`;
+        document.getElementById('lbCaption').textContent = `[${state.lbIdx + 1}/${state.lbImgs.length}] ${it.cap}`;
+        document.getElementById('lightbox').classList.add('open');
+      }
+      document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lbBody').onclick = e => { if (e.target.id === 'lbBody') document.getElementById('lightbox').classList.remove('open'); };
+      document.getElementById('lbPrev').onclick = () => { state.lbIdx = (state.lbIdx - 1 + state.lbImgs.length) % state.lbImgs.length; state.lbScale = 1; openLb(); };
+      document.getElementById('lbNext').onclick = () => { state.lbIdx = (state.lbIdx + 1) % state.lbImgs.length; state.lbScale = 1; openLb(); };
+      document.getElementById('lbZoomIn').onclick = () => { state.lbScale = Math.min(3.5, +(state.lbScale + 0.5).toFixed(1)); document.getElementById('lbImg').style.transform = `scale(${state.lbScale})`; };
+      document.getElementById('lbZoomReset').onclick = () => { state.lbScale = 1; document.getElementById('lbImg').style.transform = 'scale(1)'; };
+
+      // Mobile & Toolbar Controls
+      document.getElementById('touchGuard').onclick = () => setTouchLock(true);
+      document.getElementById('toggleTouchBtn').onclick = () => setTouchLock(!state.touchUnlocked);
+      document.getElementById('reload3DBtn').onclick = () => { document.getElementById('appIframe').src = currentCase().local_app_url; };
+      document.getElementById('openDrawerBtn').onclick = () => document.getElementById('sidebar').classList.add('drawer-open');
+      document.getElementById('closeDrawerBtn').onclick = () => document.getElementById('sidebar').classList.remove('drawer-open');
+      document.getElementById('themeBtn').onclick = () => document.body.classList.toggle('light-theme');
+      document.getElementById('searchInput').oninput = e => { state.search = e.target.value; renderNavLists(); };
+
+      function stepCase(delta) {
+        const list = cohortCases();
+        if (!list.length) return;
+        const i = list.findIndex(x => x.id === state.selectedId);
+        const ni = Math.max(0, Math.min(list.length - 1, (i === -1 ? 0 : i) + delta));
+        if (list[ni] && list[ni].id !== state.selectedId) {
+          state.selectedId = list[ni].id;
+          if (state.cohort === 'leaderboard') state.cohort = 'open_creative';
+          renderAll(true);
+        }
+      }
+      document.getElementById('prevCaseBtn').onclick = () => stepCase(-1);
+      document.getElementById('nextCaseBtn').onclick = () => stepCase(1);
+
+      document.getElementById('exportNotesBtn').onclick = () => {
+        const lines = ['# Web3DBench Judge v2.1 审阅批注导出\n'];
+        let cnt = 0;
+        DATA.cases.forEach(c => {
+          const hits = Object.entries(notes).filter(([k, v]) => k.startsWith(c.id + '::') && (v.tag || (v.text && v.text.trim())));
+          if (!hits.length) return;
+          lines.push(`## ${c.title} (\`${c.short_id}\` · Q=${fmt(c.scores.primary_Q)})`);
+          hits.forEach(([k, v]) => {
+            lines.push(`- **${k.split('::')[1]}**: ${v.tag || ''} ${v.text ? '— ' + v.text.trim() : ''}`);
+            cnt++;
+          });
+          lines.push('');
+        });
+        const txt = cnt ? lines.join('\n') : '尚未记录批注。可在任意题目或埋点卡片下方点选标签或输入备注。';
+        if (cnt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        if (cnt) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([txt], { type: 'text/markdown;charset=utf-8' }));
+          a.download = 'web3dbench-v21-review-notes.md';
+          a.click();
+        } else {
+          alert(txt);
+        }
+      };
+
+      syncNoteCount();
+      renderAll(true);
+    }
+  </script>
+</body>
+</html>

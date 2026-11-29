@@ -1,0 +1,7 @@
+{
+  "project_dir": "/workspace/project",
+  "install_command": "npm install",
+  "build_command": null,
+  "start_command": "npm start",
+  "url": "http://127.0.0.1:4173/"
+}

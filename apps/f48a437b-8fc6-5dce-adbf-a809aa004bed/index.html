@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22none%22 stroke=%22%2359d8ff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%2359d8ff%22 stroke-width=%221%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222%22 fill=%22%23ffb86b%22/%3E%3C/svg%3E" />
+    <title>Fan Grill Inspector</title>
+    <script type="module" crossorigin src="./assets/index-Dnplv5Sc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jwK-octz.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Fan Grill Inspector</h1>
+            <p id="mesh-name">Loading mesh…</p>
+          </div>
+        </div>
+        <div id="status" class="status" role="status">LOADING</div>
+      </header>
+
+      <main id="viewport" aria-label="Interactive 3D fan grill viewer"></main>
+
+      <div class="view-hint">
+        <span><b>Drag</b> orbit</span>
+        <span><b>Scroll</b> zoom</span>
+      </div>
+
+      <section class="readout" aria-label="Mesh measurements">
+        <span class="readout-label">Measured geometry</span>
+        <div class="metrics">
+          <span>Size <strong id="dimensions">—</strong></span>
+          <span>Axis <strong id="axis">—</strong></span>
+          <span>Fit <strong id="fit">—</strong></span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Fan speed controls">
+        <div class="speed-heading">
+          <label for="speed">Fan speed</label>
+          <output id="speed-readout" for="speed">0.00 rad/s</output>
+        </div>
+        <input id="speed" type="range" min="0" max="6" step="0.05" value="1.8" />
+        <div class="buttons">
+          <button id="slower" type="button" aria-label="Slow down">
+            <span aria-hidden="true">−</span> Slower
+          </button>
+          <button id="play" type="button" class="primary" aria-pressed="true">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">Pause</span>
+          </button>
+          <button id="faster" type="button" aria-label="Speed up">
+            Faster <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div class="rpm-row">
+          <span id="rpm-readout">17.19 rpm</span>
+          <span class="direction">↻ about measured axis</span>
+        </div>
+      </section>
+
+      <div id="error" class="error" hidden></div>
+    </div>
+  </body>
+</html>

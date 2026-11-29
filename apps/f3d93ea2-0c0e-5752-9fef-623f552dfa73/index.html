@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6e7c7" />
+    <title>Updraft — Rooftop Kite Festival</title>
+    <script type="module" crossorigin src="./assets/index-DPULCieQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3Tb1dz3.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="world"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark">U</span>
+          <span class="brand-name">UPDRAFT</span>
+          <span class="brand-sub">Rooftop kite festival</span>
+        </div>
+        <div class="date-stamp">SAT / 4—7 PM<br /><strong>THE ROOFTOP</strong></div>
+      </header>
+
+      <section class="hero-copy">
+        <p class="eyebrow">SKYLINE SESSIONS · NO. 07</p>
+        <h1>Keep your<br /><em>head in the clouds.</em></h1>
+        <p class="lede">A giddy afternoon of color, string,<br />and city wind above the rooftops.</p>
+      </section>
+
+      <div class="hint" id="hint"><span class="hint-dot"></span> Click a kite to send it climbing</div>
+
+      <section class="wind-panel" aria-label="Wind strength control">
+        <div class="wind-heading">
+          <span>WIND NOW</span>
+          <strong><span id="wind-value">14</span> <small>MPH</small></strong>
+        </div>
+        <div class="wind-slider-wrap">
+          <span class="wind-icon" aria-hidden="true">≋</span>
+          <input id="wind" type="range" min="2" max="30" value="14" aria-label="Wind speed" />
+          <span class="wind-icon large" aria-hidden="true">≋</span>
+        </div>
+        <div class="wind-scale"><span>CALM</span><span>FRESH</span><span>GUSTY</span></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>ELEV. 148 FT</span>
+        <span class="footer-rule"></span>
+        <span>LOOK UP · FLY HIGH</span>
+      </footer>
+    </div>
+  </body>
+</html>
